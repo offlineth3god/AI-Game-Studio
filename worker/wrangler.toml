@@ -4,8 +4,8 @@ main = "index.js"
 compatibility_date = "2026-12-01"
 
 [vars]
-AI_API_URL = "https://YOUR-PROVIDER-ENDPOINT/v1/chat/completions"
-AI_MODEL = "YOUR-MODEL-ID"
+AI_API_URL = "https://api.openai.com/v1/chat/completions"
+AI_MODEL = "gpt-6.2-sol"
 
 [[durable_objects.bindings]]
 name = "ROOMS"
