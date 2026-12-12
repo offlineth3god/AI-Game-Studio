@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d14">
+  <title>AI Game Studio</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">A</div><div><strong>FORGE<span>AI</span></strong><small>GAME STUDIO</small></div></div>
+      <button class="nav-item active" data-view="workspace"><span>▦</span> Workspace</button>
+      <button class="nav-item" data-view="assets"><span>◇</span> Asset library</button>
+      <button class="nav-item" data-view="qa"><span>✓</span> QA Lab <i class="nav-dot"></i></button>
+      <div class="side-label">PROJECT</div>
+      <button class="project-link active"><span class="project-icon">◈</span> Operation Blacksite</button>
+      <div class="sidebar-bottom">
+        <div class="connection"><span class="pulse"></span><span id="connection-label">Browser runtime ready</span></div>
+        <div class="profile"><div class="avatar">U</div><div><strong>Developer</strong><small>Local workspace</small></div><span class="more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumbs">Projects <span>/</span> <strong>Operation Blacksite</strong></div>
+        <div class="top-actions"><span class="save-state" id="save-state">All changes saved</span><button class="ghost-btn" id="export-btn">↓ Export project</button><button class="primary-btn small" id="publish-btn">Publish</button></div>
+      </header>
+
+      <section class="workspace-view view active" id="workspace-view">
+        <div class="page-heading"><div><div class="eyebrow">PROJECT WORKSPACE</div><h1>Operation Blacksite</h1><p>Build, run and verify your browser-native 3D game.</p></div><div class="build-status"><span class="status-dot"></span> Prototype running</div></div>
+
+        <div class="workspace-grid">
+          <section class="preview-panel panel">
+            <div class="panel-heading"><div><strong>Live game preview</strong><small>Three.js · Browser runtime</small></div><div class="preview-actions"><span class="live-pill">LIVE</span><button class="icon-btn" id="restart-btn" title="Restart game">↻</button><button class="icon-btn" id="fullscreen-btn" title="Fullscreen">⛶</button></div></div>
+            <div class="game-wrap" id="game-wrap">
+              <canvas id="game-canvas"></canvas>
+              <div class="game-overlay" id="game-overlay">
+                <div class="game-title">BLACKSITE <span>TRAINING GROUNDS</span></div>
+                <div class="game-center"><div class="crosshair-large">+</div><h2>SHOOTING RANGE</h2><p>Test movement, camera and weapon handling</p><button class="primary-btn" id="enter-game">ENTER RANGE</button><small>WASD · MOUSE LOOK · LEFT CLICK · R RELOAD</small></div>
+                <div class="game-bottom"><span>BUILD 0.1.0</span><span>WEBGL RUNTIME</span></div>
+              </div>
+              <div class="hud hidden" id="hud"><div class="hud-top"><span>BLACKSITE // RANGE 01</span><span id="ammo-hud">30 / 90</span></div><div class="hud-bottom"><span>♥ <b id="health-hud">100</b></span><span id="target-hud">TARGETS: 0</span></div><div class="crosshair">+</div></div>
+              <div class="toast hidden" id="game-toast"></div>
+            </div>
+            <div class="preview-footer"><span><i class="green-dot"></i> Runtime ready</span><span id="fps-label">FPS: --</span><span>1920 × 1080 target</span></div>
+          </section>
+
+          <aside class="assistant-panel panel">
+            <div class="panel-heading"><div><strong>AI Game Director</strong><small>Plan, build and debug your game</small></div><span class="ai-badge">✦ AI</span></div>
+            <div class="assistant-content">
+              <div class="assistant-intro"><div class="ai-orb">✦</div><strong>What should we build next?</strong><p>Describe a feature, mechanic or bug. The connected AI backend can turn your request into a proposed code change.</p></div>
+              <div class="suggestions">
+                <button class="suggestion" data-prompt="Add three moving target dummies with health bars and hit reactions.">＋ Add moving targets</button>
+                <button class="suggestion" data-prompt="Improve the industrial range environment with better PBR materials, lighting and atmospheric fog.">✧ Improve environment</button>
+                <button class="suggestion" data-prompt="Add a basic weapon inventory with rifle, ammunition and medkit slots.">▤ Add inventory</button>
+                <button class="suggestion" data-prompt="Review the game for bugs and produce a prioritized QA report.">✓ Audit game</button>
+              </div>
+              <div class="chat-log" id="chat-log"><div class="chat-message system-message">Studio initialized. The shooting-range prototype is loaded. Connect the AI Worker to enable code generation.</div></div>
+            </div>
+            <form class="prompt-box" id="prompt-form"><textarea id="prompt-input" rows="3" placeholder="Describe what you want to build..."></textarea><div class="prompt-tools"><span>AI changes require backend connection</span><button class="send-btn" type="submit" aria-label="Send prompt">↑</button></div></form>
+          </aside>
+
+          <section class="bottom-panel panel">
+            <div class="panel-heading"><div><strong>Project systems</strong><small>Prototype implementation status</small></div><button class="text-btn" data-view-link="qa">Open QA Lab →</button></div>
+            <div class="system-grid">
+              <div class="system-card"><span class="system-icon">◉</span><div><strong>3D Runtime</strong><small>Three.js renderer</small></div><b class="ok">READY</b></div>
+              <div class="system-card"><span class="system-icon">⌖</span><div><strong>Player Controller</strong><small>WASD + look controls</small></div><b class="ok">READY</b></div>
+              <div class="system-card"><span class="system-icon">⌁</span><div><strong>Weapon System</strong><small>Fire + reload prototype</small></div><b class="ok">READY</b></div>
+              <div class="system-card"><span class="system-icon">⌘</span><div><strong>Online Multiplayer</strong><small>Worker deployment required</small></div><b class="pending">SETUP</b></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view secondary-view" id="assets-view"><div class="page-heading"><div><div class="eyebrow">CONTENT PIPELINE</div><h1>Asset library</h1><p>Manage browser-ready 3D models, textures and audio.</p></div></div><div class="empty-state panel"><div class="empty-icon">◇</div><h2>Asset pipeline foundation</h2><p>Import GLB/glTF models and audio files into your project repository. Cloud asset storage can be connected through R2.</p><label class="upload-btn">Choose local assets<input type="file" id="asset-input" multiple accept=".glb,.gltf,.png,.jpg,.jpeg,.webp,.mp3,.ogg,.wav"></label><div id="asset-list" class="asset-list"></div></div></section>
+
+      <section class="view secondary-view" id="qa-view"><div class="page-heading"><div><div class="eyebrow">QUALITY ASSURANCE</div><h1>QA Lab</h1><p>Run smoke checks and track what has actually been verified.</p></div><button class="primary-btn" id="run-tests">▶ Run smoke tests</button></div><div class="qa-grid"><div class="panel qa-summary"><div class="panel-heading"><strong>Latest test run</strong><span class="live-pill">BROWSER</span></div><div class="test-score" id="test-score">—</div><p id="test-summary">No tests have been run yet.</p><div class="test-progress"><span id="test-progress"></span></div></div><div class="panel test-results"><div class="panel-heading"><strong>Test results</strong><small id="test-time">Awaiting run</small></div><div id="test-list" class="test-list"><div class="muted-row">Run smoke tests to verify the prototype.</div></div></div></div><div class="panel qa-notice"><strong>Verification boundary</strong><p>These in-browser smoke tests check local runtime functionality. They do not certify multiplayer, server security, browser compatibility across every device or production performance. Those require a deployed Worker, two independent browser sessions and additional tests.</p></div></section>
+    </main>
+  </div>
+  <div class="modal hidden" id="modal"><div class="modal-card"><button class="modal-close" id="modal-close">×</button><div class="eyebrow">PROJECT ACTION</div><h2 id="modal-title">Not connected</h2><p id="modal-text"></p><button class="primary-btn" id="modal-ok">Got it</button></div></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
