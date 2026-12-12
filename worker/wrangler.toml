@@ -3,9 +3,14 @@ name = "ai-game-studio-api"
 main = "index.js"
 compatibility_date = "2026-12-01"
 
+[assets]
+directory = "../public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/room/*"]
+
 [vars]
 AI_API_URL = "https://api.openai.com/v1/chat/completions"
-AI_MODEL = "gpt-6.2-sol"
+AI_MODEL = "gpt-4.1-mini"
 
 [[durable_objects.bindings]]
 name = "ROOMS"
@@ -14,3 +19,4 @@ class_name = "GameRoom"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["GameRoom"]
+
